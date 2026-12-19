@@ -2,9 +2,6 @@
 
 Link: https://agrismart-ohsm.onrender.com
 
-🔗 **Live demo:** https://agrismart.onrender.com/
->>>>>>> 1fa9a68 (Resolve merge conflicts and fix deployment files)
-
 AgriSmart is a Flask web app that gives farmers three quick decision-support tools in one place: a crop recommender, a plant disease detector and a crop price forecaster.
 
 > **Status:** academic / demo project. The crop recommender uses a trained model. The disease detector and price forecaster are simulated, as described under [Modules](#modules) and [Known limitations](#known-limitations).
