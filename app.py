@@ -10,10 +10,29 @@ from preprocessing.data_preprocessing import preprocess_soil_data
 from preprocessing.image_preprocessing import preprocess_image
 
 from datetime import datetime
+<<<<<<< HEAD
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-change-me')
 app.config['UPLOAD_FOLDER'] = os.environ.get('UPLOAD_FOLDER', '/tmp/uploads')
+=======
+from flask import Flask
+
+# Add this helper function
+def datetimeformat(value, format='%Y'):
+    if value == 'now':
+        value = datetime.now()
+    return value.strftime(format)
+
+app = Flask(__name__)
+# ... rest of your code ...
+
+# Register the filter
+app.jinja_env.filters['datetime'] = datetimeformat
+
+app = Flask(__name__)
+app.config['UPLOAD_FOLDER'] = 'uploads'
+>>>>>>> 7ee6764fc9bbb429936f85749bf37cba9a69c22c
 app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg'}
 app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024  # 5MB limit
 
@@ -118,5 +137,9 @@ def forecast_price():
 
 
 if __name__ == '__main__':
+<<<<<<< HEAD
     app.run(debug=os.environ.get('FLASK_DEBUG') == '1',
             host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
+=======
+    app.run(debug=True)
+>>>>>>> 7ee6764fc9bbb429936f85749bf37cba9a69c22c
