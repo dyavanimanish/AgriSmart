@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}AgriSmart - Smart Farming{% endblock %}</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#166534', primarylight: '#4ade80' }
+                }
+            }
+        }
+    </script>
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+    <!-- === Single Navigation Bar (top of every page) === -->
+    <nav class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-seedling text-3xl text-primary"></i>
+                    <div>
+                        <span class="text-xl font-bold text-gray-900">AgriSmart</span>
+                        <p class="text-xs text-gray-500 -mt-1">Smart Farming Companion</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/" class="text-gray-700 hover:text-primary font-medium {% if request.path == '/' %}text-primary font-semibold{% endif %}">Home</a>
+                    <a href="/crop-advisor" class="text-gray-700 hover:text-primary font-medium {% if request.path == '/crop-advisor' %}text-primary font-semibold{% endif %}">Crop Advisor</a>
+                    <a href="/disease-detector" class="text-gray-700 hover:text-primary font-medium {% if request.path == '/disease-detector' %}text-primary font-semibold{% endif %}">Disease Detector</a>
+                    <a href="/price-forecaster" class="text-gray-700 hover:text-primary font-medium {% if request.path == '/price-forecaster' %}text-primary font-semibold{% endif %}">Price Forecaster</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-2xl text-gray-700">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-5 space-y-4">
+                <a href="/" class="block py-2 text-gray-700 hover:text-primary">Home</a>
+                <a href="/crop-advisor" class="block py-2 text-gray-700 hover:text-primary">Crop Advisor</a>
+                <a href="/disease-detector" class="block py-2 text-gray-700 hover:text-primary">Disease Detector</a>
+                <a href="/price-forecaster" class="block py-2 text-gray-700 hover:text-primary">Price Forecaster</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page content goes here -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-auto">
+        <div class="max-w-7xl mx-auto px-4 py-6 text-center text-gray-500 text-sm">
+            © {{ current_year }} AgriSmart • Made for smarter farming
+        </div>
+    </footer>
+
+    <!-- Mobile menu toggle -->
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
