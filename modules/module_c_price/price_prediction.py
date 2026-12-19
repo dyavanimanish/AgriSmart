@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 import os
-=======
->>>>>>> 7ee6764fc9bbb429936f85749bf37cba9a69c22c
 import requests
 import random
 from datetime import datetime, timedelta
@@ -9,11 +6,7 @@ from datetime import datetime, timedelta
 class PricePredictionModel:
     def __init__(self):
         # ←←← PUT YOUR API NINJAS KEY HERE ←←←
-<<<<<<< HEAD
         self.api_key = os.environ.get("API_NINJAS_KEY", "")
-=======
-        self.api_key = "7MhlQsfHFvFWV3tnOEg4olFHO2jHlRdR6usKcC7v"  # Replace this!
->>>>>>> 7ee6764fc9bbb429936f85749bf37cba9a69c22c
         self.base_url = "https://api.api-ninjas.com/v1/commodityprice"
         
         # Approximate exchange rate USD → INR (update occasionally or fetch dynamically if needed)
@@ -43,11 +36,7 @@ class PricePredictionModel:
         symbol = crop_map.get(crop_name, crop_name)
 
         try:
-<<<<<<< HEAD
             if not self.api_key or False:
-=======
-            if not self.api_key or self.api_key == "YOUR_API_NINJAS_KEY_HERE":
->>>>>>> 7ee6764fc9bbb429936f85749bf37cba9a69c22c
                 raise Exception("API key not configured")
 
             headers = {'X-Api-Key': self.api_key}

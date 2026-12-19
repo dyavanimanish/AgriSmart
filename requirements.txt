@@ -1,5 +1,4 @@
 flask
-<<<<<<< HEAD
 gunicorn
 scikit-learn==1.8.0
 numpy
@@ -7,13 +6,3 @@ pandas
 pillow
 joblib
 requests
-=======
-scikit-learn
-numpy
-pandas
-pillow
-tensorflow
-statsmodels
-joblib
-requests
->>>>>>> 7ee6764fc9bbb429936f85749bf37cba9a69c22c
