@@ -1,8 +1,7 @@
 # 🌾 AgriSmart
 
-<<<<<<< HEAD
-Link: https://agrismart.onrender.com/
-=======
+Link: https://agrismart-ohsm.onrender.com
+
 🔗 **Live demo:** https://agrismart.onrender.com/
 >>>>>>> 1fa9a68 (Resolve merge conflicts and fix deployment files)
 
